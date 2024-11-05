@@ -1,0 +1,16 @@
+# Ignorer le répertoire node_modules
+node_modules/
+
+
+.vscode/
+
+*.sublime-workspace
+*.sublime-project
+
+idea/
+
+doc/*.txt
+*.swp
+*.tmp
+*.log
+
