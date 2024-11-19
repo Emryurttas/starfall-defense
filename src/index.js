@@ -2,6 +2,7 @@ import Phaser from "phaser";
 
 const config = {
   type: Phaser.AUTO,
+  physics: { default: "arcade" },
   scale: {
     mode: Phaser.Scale.FIT,
     width: 800,
@@ -11,7 +12,7 @@ const config = {
     create() {
       const camera = this.cameras.main;
 
-      this.input.keyboard.addKeys({
+      const keys = this.input.keyboard.addKeys({
         left: Phaser.Input.Keyboard.KeyCodes.LEFT,
         right: Phaser.Input.Keyboard.KeyCodes.RIGHT,
         space: Phaser.Input.Keyboard.KeyCodes.SPACE,
@@ -21,12 +22,23 @@ const config = {
         .rectangle(400, 550, 200, 50, 0x00ff00)
         .setOrigin(0.5);
 
+      this.physics.add.existing(rect);
+      rect.body.setCollideWorldBounds(true);
+
       this.input.keyboard.on("keydown-LEFT", function () {
-        rect.x -= 10;
+        rect.body.setVelocityX(-500);
       });
       this.input.keyboard.on("keydown-RIGHT", function () {
-        rect.x += 10;
+        rect.body.setVelocityX(500);
       });
+
+      this.input.keyboard.on("keyup-LEFT", function () {
+        if (!keys.right.isDown) rect.body.setVelocityX(0);
+      });
+      this.input.keyboard.on("keyup-RIGHT", function () {
+        if (!keys.left.isDown) rect.body.setVelocityX(0);
+      });
+
       this.input.keyboard.on("keydown-SPACE", function () {
         camera.flash(250);
       });
