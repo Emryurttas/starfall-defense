@@ -12,7 +12,7 @@ const config = {
     create() {
       const camera = this.cameras.main;
 
-      const keys = this.input.keyboard.addKeys({
+      this.keys = this.input.keyboard.addKeys({
         left: Phaser.Input.Keyboard.KeyCodes.LEFT,
         right: Phaser.Input.Keyboard.KeyCodes.RIGHT,
         space: Phaser.Input.Keyboard.KeyCodes.SPACE,
@@ -25,22 +25,22 @@ const config = {
       this.physics.add.existing(rect);
       rect.body.setCollideWorldBounds(true);
 
-      this.input.keyboard.on("keydown-LEFT", function () {
+      this.keys.left.on("down", function () {
         rect.body.setVelocityX(-500);
       });
-      this.input.keyboard.on("keydown-RIGHT", function () {
+      this.keys.right.on("down", function () {
         rect.body.setVelocityX(500);
       });
 
-      this.input.keyboard.on("keyup-LEFT", function () {
-        if (!keys.right.isDown) rect.body.setVelocityX(0);
-      });
-      this.input.keyboard.on("keyup-RIGHT", function () {
-        if (!keys.left.isDown) rect.body.setVelocityX(0);
+      this.keys.space.on("down", function () {
+        camera.flash(250);
       });
 
-      this.input.keyboard.on("keydown-SPACE", function () {
-        camera.flash(250);
+      this.keys.left.on("up", function () {
+        rect.body.setVelocityX(0);
+      });
+      this.keys.right.on("up", function () {
+        rect.body.setVelocityX(0);
       });
 
       this.add.circle(200, 200, 25, 0xff0000);
