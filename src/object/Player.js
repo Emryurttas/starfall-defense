@@ -3,7 +3,7 @@ import Phaser from "phaser";
 /**
  *
  */
-class Player extends Phaser.GameObjects.Rectangle {
+export default class Player extends Phaser.GameObjects.Rectangle {
   constructor(scene, width = 50, height = 20, color = 0xffffff) {
     const canvas = scene.game.canvas;
     const x = canvas.width / 2;
