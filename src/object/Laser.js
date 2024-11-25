@@ -8,7 +8,7 @@ export default class Laser extends Phaser.GameObjects.Ellipse {
 
         this.body.setCollideWorldBounds(true);
         this.body.onWorldBounds = true;
-        this.body.setAllowGravity(true);
+        this.body.setAllowGravity(false);
         this.setActive(false);
         this.setVisible(false);
     }
@@ -17,6 +17,14 @@ export default class Laser extends Phaser.GameObjects.Ellipse {
         this.setPosition(x, y);
         this.setActive(true);
         this.setVisible(true);
-        this.body.setVelocityY(-750);
+        this.body.setVelocityY(- 500);
+    }
+
+    preUpdate() {
+        if (this.y < 0) {
+            this.setActive(false);
+            this.setVisible(false);
+            this.body.setVelocityY(0);
+        }
     }
 }
