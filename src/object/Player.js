@@ -4,7 +4,7 @@ import Phaser from "phaser";
  *
  */
 export default class Player extends Phaser.GameObjects.Rectangle {
-  constructor(scene, width = 50, height = 20, color = 0xffffff) {
+  constructor(scene,laserGroup , width = 50, height = 20, color = 0xffffff) {
     const canvas = scene.game.canvas;
     const x = canvas.width / 2;
     const y = canvas.height - height / 2;
@@ -13,6 +13,7 @@ export default class Player extends Phaser.GameObjects.Rectangle {
     scene.physics.add.existing(this);
     this.body.setCollideWorldBounds(true);
     this.speed = 500;
+    this.laserGroup = laserGroup;
   }
   handleKeys(keys) {
     this.keys = keys;
@@ -20,6 +21,8 @@ export default class Player extends Phaser.GameObjects.Rectangle {
     this.keys.left.on("up", () => this.#handleMove(this));
     this.keys.right.on("down", () => this.#handleMove(this));
     this.keys.right.on("up", () => this.#handleMove(this));
+    this.keys.space.on("down", () => this.#fireLaser());
+
   }
 
   #handleMove() {
@@ -33,4 +36,8 @@ export default class Player extends Phaser.GameObjects.Rectangle {
       this.body.setVelocityX(0);
     }
   }
+  #fireLaser() {
+    if (this.laserGroup) {
+      this.laserGroup.shoot(this.x, this.y - this.height / 2);
+    }}
 }

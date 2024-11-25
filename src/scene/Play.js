@@ -1,5 +1,6 @@
 import Phaser from "phaser";
 import Player from "../object/Player";
+import LaserGroup from "../object/LaserGroup.js";
 /**
  *
  */
@@ -8,10 +9,12 @@ export default class Play extends Phaser.Scene {
     super({ key: "Play" });
   }
   create() {
-    this.player = new Player(this);
+    this.laserGroup = new LaserGroup(this, 5);
+    this.player = new Player(this, this.laserGroup);
     const keys = this.input.keyboard.addKeys({
       left: Phaser.Input.Keyboard.KeyCodes.LEFT,
       right: Phaser.Input.Keyboard.KeyCodes.RIGHT,
+      space: Phaser.Input.Keyboard.KeyCodes.SPACE,
     });
     this.player.handleKeys(keys);
     this.add.circle(200, 200, 25, 0xff0000);
