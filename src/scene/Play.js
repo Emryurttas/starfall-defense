@@ -27,5 +27,27 @@ export default class Play extends Phaser.Scene {
 
     this.enemyGroup = new EnemyGroup(this, 60, 20);
     this.enemyGroup.start();
+
+    this.physics.add.overlap(
+        this.laserGroup,
+        this.enemyGroup,
+        this.#handleLaserEnemyCollision,
+        null,
+        this
+    );
+  }
+  #handleLaserEnemyCollision(laser, enemy) {
+
+    if (laser.active) {
+      laser.setPosition(laser.x, this.game.config.height + 100);
+      laser.setActive(false);
+      laser.setVisible(false);
+    }
+
+    if (enemy.active) {
+      enemy.setPosition(enemy.x, -100);
+      enemy.setActive(false);
+      enemy.setVisible(false);
+    }
   }
 }
