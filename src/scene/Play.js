@@ -1,6 +1,7 @@
 import Phaser from "phaser";
 import Player from "../object/Player";
 import LaserGroup from "../object/LaserGroup.js";
+import EnemyGroup from "../object/EnemyGroup.js";
 /**
  *
  */
@@ -23,5 +24,8 @@ export default class Play extends Phaser.Scene {
         .text(400, 50, "Play Scene", { color: "#ffffff" })
         .setOrigin(0.5, 0.5);
     this.add.star(400, 300, 5, 30, 60, 0xffff00);
+
+    this.enemyGroup = new EnemyGroup(this, 60, 20);
+    this.enemyGroup.start();
   }
 }
