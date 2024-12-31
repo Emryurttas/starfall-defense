@@ -29,6 +29,5 @@ export default class EnemyGroup extends Phaser.GameObjects.Group {
             const newEnemy = new Enemy(this.scene, x, y, radius, color);
             this.add(newEnemy);
         }
-
     }
 }
