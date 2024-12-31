@@ -28,6 +28,12 @@ export default class EnemyGroup extends Phaser.GameObjects.Group {
             const color = Phaser.Display.Color.RandomRGB().color;
             const newEnemy = new Enemy(this.scene, x, y, radius, color);
             this.add(newEnemy);
+            this.scene.tweens.add({
+                targets: newEnemy,
+                y: this.scene.game.canvas.height + radius,
+                duration: Phaser.Math.Between(3000, 5000),
+                ease: 'Power1'
+            });
         }
     }
 }
