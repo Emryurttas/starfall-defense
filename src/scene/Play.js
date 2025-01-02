@@ -1,7 +1,8 @@
 import Phaser from "phaser";
 import Player from "../object/Player";
-import LaserGroup from "../object/LaserGroup.js";
-import EnemyGroup from "../object/EnemyGroup.js";
+import LaserGroup from "../object/LaserGroup";
+import EnemyGroup from "../object/EnemyGroup";
+import BonusGroup from "../object/BonusGroup";
 
 export default class Play extends Phaser.Scene {
   constructor() {
@@ -11,13 +12,14 @@ export default class Play extends Phaser.Scene {
     this.laserGroup = new LaserGroup(this, 5);
     this.player = new Player(this, this.laserGroup);
     this.enemyGroup = new EnemyGroup(this, 60, 20);
+    this.bonusGroup = new BonusGroup(this);
 
     this.score = 0;
     this.lives = 3;
 
-    this.scoreText = this.add.text(16, 16, 'Score: 0', {
-      fontSize: '32px',
-      fill: '#FFF'
+    this.scoreText = this.add.text(16, 16, "Score: 0", {
+      fontSize: "32px",
+      color: "#FFF",
     }).setDepth(1);
 
     const keys = this.input.keyboard.addKeys({
@@ -28,6 +30,23 @@ export default class Play extends Phaser.Scene {
     this.player.handleKeys(keys);
 
     this.enemyGroup.start();
+    this.bonusGroup.start();
+
+    this.physics.add.overlap(
+        this.laserGroup,
+        this.bonusGroup.getChildren(),
+        this.#handleLaserBonusCollision,
+        null,
+        this
+    );
+
+    this.physics.add.overlap(
+        this.player,
+        this.bonusGroup,
+        this.#handlePlayerBonusCollision,
+        null,
+        this
+    );
 
     this.physics.add.overlap(
         this.laserGroup,
@@ -37,7 +56,9 @@ export default class Play extends Phaser.Scene {
         this
     );
 
-    this.events.on('bottomReached', this.#handleEnemyBottomReached, this);
+    this.events.on("bottomReached", this.#handleEnemyBottomReached, this);
+    this.events.on("bonusMissed", this.#handleBonusMissed, this);
+    this.events.on("bonusCollected", this.#handleBonusCollected, this);
   }
 
   update(time, delta) {
@@ -68,6 +89,25 @@ export default class Play extends Phaser.Scene {
     }
   }
 
+  #handlePlayerBonusCollision(player, bonus) {
+    bonus.setActive(false)
+    bonus.setVisible(false);
+    this.score += 10;
+    this.scoreText.setText("Score: " + this.score);
+  }
+
+  #handleLaserBonusCollision(laser, bonus) {
+    if (laser.active && bonus.active) {
+      bonus.setActive(false);
+      bonus.setVisible(false);
+      laser.setActive(false);
+      laser.setVisible(false);
+
+      this.score += 10;
+      this.scoreText.setText("Score: " + this.score);
+    }
+  }
+
   #handleEnemyBottomReached()
   {
     if (this.lives > 0)
@@ -82,11 +122,24 @@ export default class Play extends Phaser.Scene {
     }
   }
 
+  #handleBonusMissed(bonus) {
+    console.log("Bonus missed: ", bonus);
+    this.lives -= 1;
+    if (this.lives <= 0) {
+      this.gameOver();
+    }
+  }
+
+  #handleBonusCollected(bonus) {
+    console.log("Bonus collected: ", bonus);
+  }
+
   gameOver() {
     this.add.text(this.cameras.main.centerX, this.cameras.main.centerY, 'Game Over', {
       fontSize: '64px',
       fill: '#FF0000'
     }).setOrigin(0.5, 0.5);
+    this.bonusGroup.stop();
     this.scene.pause();
   }
 }
