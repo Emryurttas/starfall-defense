@@ -6,6 +6,8 @@ export default class EnemyGroup extends Phaser.GameObjects.Group {
         super(scene, { classType: Enemy, maxSize, runChildUpdate: true });
         this.scene = scene;
         this.enemySize = enemySize;
+
+        this.scene.add.existing(this);
     }
 
     start() {
@@ -33,7 +35,7 @@ export default class EnemyGroup extends Phaser.GameObjects.Group {
             this.scene.tweens.add({
                 targets: newEnemy,
                 y: this.scene.game.canvas.height + 1.25 * radius,
-                duration: 1000,
+                duration: 4000,
                 ease: 'Quadratic.InOut',
                 onUpdate: (tween, target, key, current, previous) => {
                     const deltaY = current - previous;
@@ -45,5 +47,20 @@ export default class EnemyGroup extends Phaser.GameObjects.Group {
                 }
             });
         }
+    }
+
+    preUpdate(time, delta) {
+        super.preUpdate(time, delta);
+
+        const horizontalSpeed = 0.0003;
+        const amplitude = 350;
+        const centerX = this.scene.game.canvas.width / 2;
+
+        this.getChildren().forEach((enemy, index) => {
+            if (enemy.active) {
+                const offset = index * 100 ;
+                enemy.x = Math.sin(time * horizontalSpeed + offset) * amplitude + centerX;
+            }
+        });
     }
 }
