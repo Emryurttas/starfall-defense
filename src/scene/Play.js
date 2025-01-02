@@ -37,14 +37,11 @@ export default class Play extends Phaser.Scene {
     );
   }
   #handleLaserEnemyCollision(laser, enemy) {
-
-    if (laser.active) {
+    if (laser.active && enemy.active) {
       laser.setPosition(laser.x, this.game.config.height + 100);
       laser.setActive(false);
       laser.setVisible(false);
-    }
 
-    if (enemy.active) {
       enemy.setPosition(enemy.x, -100);
       enemy.setActive(false);
       enemy.setVisible(false);
