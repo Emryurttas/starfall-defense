@@ -7,5 +7,14 @@ export default class Enemy extends Phaser.GameObjects.Arc {
         scene.add.existing(this);
         scene.physics.add.existing(this);
         this.body.setAllowGravity(false);
+
+    }
+    checkIfAtBottom() {
+        if (this.y >= this.scene.game.config.height) {
+            this.scene.events.emit('bottomReached', this);
+            this.setPosition(this.x, -100);
+            this.setActive(false);
+            this.setVisible(false);
+        }
     }
 }
