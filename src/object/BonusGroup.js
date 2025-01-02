@@ -18,6 +18,8 @@ export default class BonusGroup extends Phaser.GameObjects.Group {
     }
 
     #setTimeout() {
+        if (!this.isActive) return;
+
         const delay = Phaser.Math.Between(1000, 4000);
         setTimeout(() => {
             this.createBonus();
@@ -26,6 +28,8 @@ export default class BonusGroup extends Phaser.GameObjects.Group {
     }
 
     createBonus() {
+        if (!this.isActive) return;
+
         const x = Phaser.Math.Between(50, this.scene.cameras.main.width - 50);
         const y = 0;
 
