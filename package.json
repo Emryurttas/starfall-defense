@@ -7,7 +7,8 @@
     "dev": "vite",
     "build": "vite build",
     "preview": "vite preview",
-    "lint:fix": "npx eslint *.js **/*.js --fix"
+    "lint:fix": "npx eslint *.js **/*.js --fix",
+    "deploy": "npm run build && gh-pages -d build"
   },
   "keywords": [],
   "author": "",
@@ -19,6 +20,7 @@
     "eslint-config-eslint": "^11.0.0",
     "eslint-config-prettier": "^9.1.0",
     "eslint-plugin-prettier": "^5.2.1",
+    "gh-pages": "^6.3.0",
     "globals": "^15.12.0",
     "prettier": "^3.3.3",
     "vite": "^5.4.10"

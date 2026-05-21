@@ -1,3 +1,4 @@
+import Phaser from "phaser";
 import config from "./config";
 import Play from "./scene/Play";
 
